@@ -6,17 +6,15 @@
 
 ## 先看效果
 
-左边是字迹样本，右边换了一段新正文，开头是“傍晚，我又沿着那条小路走到河边”。两张图都使用合成笔迹。
+左边是来自维基共享资源的真实手写原件。右边由图像模型参考对应字迹，写下**另一段正文**，再由 Personal Handwriting 排成矢量 PDF。这里展示的是 PDF 的正文区域。
 
-| 参考字迹 | 新正文试写 |
+| 真实字迹 | 生成效果 |
 | --- | --- |
-| ![中文参考字迹](examples/sample.png) | ![河边与纸飞机的中文试写](examples/ink.png) |
+| **中文 · 横线本日常手写**<br>![横线本上的中文手写原件](examples/gallery/zh-source.jpg)<br>[Bdubbs09](https://commons.wikimedia.org/wiki/File:Chinese_handwriting.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | **中文 · 日常模式**<br>![重新书写的四行纸飞机故事](examples/gallery/zh-result.png)<br>看同一行里字的高低变化，以及逗号前后留下的空隙。 |
+| **英文 · 圆润的圆珠笔字迹**<br>![同一人分别用蓝色圆珠笔和红色水笔书写](examples/gallery/print-source.png)<br>[Max Naylor](https://commons.wikimedia.org/wiki/File:Handwriting.png) · 公有领域 | **英文 · 少量连笔**<br>![英文字母分写，g 的下伸笔画较长](examples/gallery/print-result.png)<br>取上半部分的蓝笔字作参考。留意圆润的字身和 *village* 里向下绕回的 *g*。 |
+| **英文 · 横线本连写**<br>![横线本上连续书写的英文](examples/gallery/cursive-source.jpg)<br>[Vacuumfan7072](https://commons.wikimedia.org/wiki/File:Cursive_Writing_on_Notebook_paper.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | **英文 · 快速连写**<br>![与上一组相同的英文正文，字母之间连续运笔](examples/gallery/cursive-result.png)<br>正文和上一组相同。对比 *village* 中两个 *l* 的回环，再看 *left* 里字母如何连在一起。 |
 
-下面是英文排版后的前四行。可以留意同一行里单词的高低、相邻几个词的疏密，以及行与行之间的留白。
-
-![英文信纸上的四行连写](examples/english-preview.png)
-
-[中文原文](examples/content.txt) · [英文参考字迹](examples/english-sample.png) · [英文试写](examples/english-ink.png)
+[图片来源、授权与试写参数](examples/gallery/CREDITS.md) · 安装验证使用另外一组合成样例。
 
 ## 为什么做这个 Skill
 

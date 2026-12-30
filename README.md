@@ -6,17 +6,15 @@ Give your agent a few lines of your handwriting and a new passage. Preview the f
 
 ## See it work
 
-The sample on the left sets the style. The page on the right tells a different story, starting with “At 7:15 on Sunday, we left the village”. Both examples use synthetic handwriting.
+The left column shows real handwriting from Wikimedia Commons. On the right, an image model wrote **new text** using each sample as a reference. Personal Handwriting then laid out the writing as a vector PDF. The previews show the writing area of each PDF.
 
-| Handwriting sample | New passage |
+| Original handwriting | Generated sample |
 | --- | --- |
-| ![English handwriting used as a reference](examples/english-sample.png) | ![A new passage about a Sunday walk](examples/english-ink.png) |
+| **Chinese · everyday notes**<br>![Handwritten Chinese on ruled paper](examples/gallery/zh-source.jpg)<br>[Bdubbs09](https://commons.wikimedia.org/wiki/File:Chinese_handwriting.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | **Chinese · daily mode**<br>![Four new lines about a paper plane](examples/gallery/zh-result.png)<br>Compare the height of the characters and the space around punctuation. |
+| **English · rounded ballpoint writing**<br>![One writer using a blue ballpoint and a red felt-tip pen](examples/gallery/print-source.png)<br>[Max Naylor](https://commons.wikimedia.org/wiki/File:Handwriting.png) · Public domain | **English · occasional joins**<br>![The village passage in rounded letters with a long tail on the g](examples/gallery/print-result.png)<br>We used the blue writing at the top. Notice the round letters and the long tail on the *g* in *village*. |
+| **English · connected cursive**<br>![Pencil cursive on ruled notebook paper](examples/gallery/cursive-source.jpg)<br>[Vacuumfan7072](https://commons.wikimedia.org/wiki/File:Cursive_Writing_on_Notebook_paper.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | **English · cursive mode**<br>![The same village passage with connected letters and narrow loops](examples/gallery/cursive-result.png)<br>Same words, different joins. Follow the two tall loops in *village* and the stroke connecting *left*. |
 
-Here are the first four lines after layout. Notice how the words rise and fall across the page and how the gaps change between lines.
-
-![Four lines of the Sunday walk on stationery](examples/english-preview.png)
-
-[Read the English passage](examples/english.txt) · [Chinese sample](examples/sample.png) · [Chinese result](examples/ink.png)
+[Image credits, licenses and settings](examples/gallery/CREDITS.md) · The offline installation demos use separate synthetic samples.
 
 ## Why we built it
 

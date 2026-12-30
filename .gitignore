@@ -48,3 +48,11 @@ outputs/
 *.csv
 *.sqlite*
 .pytest_cache/
+
+# Reviewed gallery images
+!/examples/gallery/zh-source.jpg
+!/examples/gallery/zh-result.png
+!/examples/gallery/cursive-source.jpg
+!/examples/gallery/cursive-result.png
+!/examples/gallery/print-source.png
+!/examples/gallery/print-result.png
