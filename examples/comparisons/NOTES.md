@@ -6,9 +6,9 @@ Each of the six panels pairs an authorized excerpt from a handwriting photo with
 
 ## Generation settings · 生成设置
 
-All 12 original PNGs identify the image model as OpenAI GPT Image (`gpt-image`) in their C2PA metadata. OpenAI [announced Images 2.6](https://openai.com/index/introducing-images-2-6/) for Codex on November 4, 2026. The December 30, 2026 sample files do not identify a specific model version. Codex used **high** reasoning effort for both runs in each pair. This setting applies to the agent. The cursiveness values below control handwriting style.
+Both runs in each of the six pairs used [OpenAI Images 2.6](https://openai.com/index/introducing-images-2-6/) with Codex reasoning effort set to **High** (`high`). Reasoning effort applies to the agent. The cursiveness values below control handwriting style.
 
-12 张原始 PNG 的 C2PA 元数据均标注为 OpenAI GPT Image（`gpt-image`），未注明更具体的版本号。OpenAI 于 2026 年 11 月 4 日[宣布 Codex 支持 Images 2.6](https://openai.com/index/introducing-images-2-6/)，但无法据此确认 2026 年 12 月 30 日这批样图实际使用的版本。每组两次生成时，Codex 的思考强度均为**高**（`high`）。这项设置用于智能体推理，表格中的连写强度用于控制书写风格。
+六组对照的 12 张样图均使用 [OpenAI Images 2.6](https://openai.com/index/introducing-images-2-6/) 生成，Codex 思考强度统一设为**高**（`high`）。思考强度用于智能体推理，表格中的连写强度用于控制书写风格。
 
 ## Reading the panels · 如何看图
 

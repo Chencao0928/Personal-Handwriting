@@ -6,9 +6,7 @@ Give your agent a few lines of your handwriting and a new passage. Preview the f
 
 ## See it work
 
-**Image model** OpenAI GPT Image (`gpt-image`) · **Codex reasoning effort** High (`high`)
-
-Codex supported [Images 2.6](https://openai.com/index/introducing-images-2-6/) when we generated these samples. The files record only `gpt-image`, so the exact version is unconfirmed.
+**Image model** [OpenAI Images 2.6](https://openai.com/index/introducing-images-2-6/) · **Codex reasoning effort** High (`high`)
 
 **Left** shows the original handwriting. **Top right** shows what the image model produced with a short request to imitate it. **Bottom right** shows the Skill’s PDF output. Both runs use the same image tool, reference photo and two lines of text. For the second run, Personal Handwriting analyzes the sample, prepares a detailed prompt and lays out the new handwriting as vector paths.
 

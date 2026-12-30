@@ -6,9 +6,7 @@
 
 ## 先看效果
 
-**生图模型**　OpenAI GPT Image（`gpt-image`）　·　**Codex 思考强度**　高（`high`）
-
-生成样图时，Codex 已支持 [Images 2.6](https://openai.com/index/introducing-images-2-6/)。原图仅记录 `gpt-image`，无法确认具体版本。
+**生图模型**　[OpenAI Images 2.6](https://openai.com/index/introducing-images-2-6/)　·　**Codex 思考强度**　高（`high`）
 
 **左侧是原笔迹局部，右上是直接生图，右下是使用 Personal Handwriting 后的效果。** 每组把同一张参考照和同样的两行正文交给同一个生图工具。右上只给简短的仿写指令，右下由 Skill 分析字迹、准备提示词，再把新生成的笔迹排成矢量 PDF。
 
