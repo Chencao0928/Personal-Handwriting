@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personal Handwriting · 个人手写笔记"
+  short_description: "从照片或扫描件匹配中文或英文书写风格，分批校对并导出手写版 Word 和 PDF"
+  default_prompt: "请用 $personal-handwriting 参考我的字迹样本，将指定正文排成手写笔记，先提供一页供我确认。"
