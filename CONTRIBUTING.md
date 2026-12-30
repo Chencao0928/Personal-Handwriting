@@ -32,6 +32,8 @@ python -m unittest discover -s tests -v
 
 调整笔迹时固定参考图、原文和 seed，分别比较局部字形与整页行距。分别运行 [中文示例](README.zh-CN.md) 和 [英文示例](references/english.md)。新增功能时补充 tests 下的离线测试。
 
+图像描摹只把本地图片解码后得到的 PNG 缓冲区交给 potrace。为避免引入旧版 phin，package.json 将 @jimp/core 的 phin 依赖固定在 3.7.1。该版本的网络请求接口与旧版不同，请勿直接向 Jimp 传入 URL。升级依赖时请重新检查此覆盖项，并对比中英文示例的轮廓。
+
 ## 版本与发布
 
 1. 用 `npm version 0.0.2 --no-git-tag-version` 同步修改两份包清单，版本号按实际需要替换。命令行读取 package.json。同步更新中英文 README 和变更记录，若任务格式改变，补充旧任务兼容性测试。

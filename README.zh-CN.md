@@ -1,4 +1,4 @@
-# Personal Handwriting · 个人手写笔记
+# ![Personal Handwriting · 个人手写笔记](examples/banner.jpg)
 
 [English](README.md) · **简体中文** · [一键复制安装提示词](#安装) · v0.0.1 · [MITNC-1.1](LICENSE)
 

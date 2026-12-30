@@ -24,7 +24,7 @@ examples/gallery/CREDITS.md
 examples/gallery/zh-source.jpg examples/gallery/zh-result.png
 examples/gallery/cursive-source.jpg examples/gallery/cursive-result.png
 examples/gallery/print-source.png examples/gallery/print-result.png
-examples/airmail.pdf examples/content.txt examples/english-ink.png examples/english-preview.png
+examples/airmail.pdf examples/banner.jpg examples/content.txt examples/english-ink.png examples/english-preview.png
 examples/english-sample.png examples/english.txt examples/ink.png examples/line12.png examples/sample.png
 """.split()
 

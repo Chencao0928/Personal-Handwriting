@@ -1,4 +1,4 @@
-# Personal Handwriting
+# ![Personal Handwriting](examples/banner.jpg)
 
 **English** · [简体中文](README.zh-CN.md) · [Copy the install prompt](#install) · v0.0.1 · [MITNC-1.1](LICENSE)
 
