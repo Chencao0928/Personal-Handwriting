@@ -1,67 +1,131 @@
 # Personal Handwriting
 
-把自己的书写样本和另一份正文，排成可逐页校对的手写风格笔记。可交付 A4 矢量 PDF 或按页嵌入图稿的 Word 文档。
+**English** · [简体中文](README.zh-CN.md) · [Copy the install prompt](#install) · v0.0.1 · [MITNC-1.1](LICENSE)
 
-**v0.0.1** · [变更记录](CHANGELOG.md) · [开发指南](CONTRIBUTING.md) · [MITNC-1.1](LICENSE)
+Give your agent a few lines of your handwriting and a new passage. Preview the first page, adjust the writing, then export a **vector PDF** for printing or a **Word document** with one image per page.
 
-提供完整 Skill、脚本、合成示例与回归测试。未内置生图模型。生成新笔迹时需要支持参考图的宿主或用户选定的生成服务。运行随附示例无需上传图片或配置 API 密钥。
+## See it work
 
-[英文示例与参数](references/english.md)提供英文样本分析、整词换行、词组起伏与疏密调节。可离线重排随包附带的英文图稿。
+The sample on the left sets the style. The page on the right tells a different story, starting with “At 7:15 on Sunday, we left the village”. Both examples use synthetic handwriting.
 
-## 书写示例
+| Handwriting sample | New passage |
+| --- | --- |
+| ![English handwriting used as a reference](examples/english-sample.png) | ![A new passage about a Sunday walk](examples/english-ink.png) |
 
-![英文连写和行距示例](examples/english-preview.png)
+Here are the first four lines after layout. Notice how the words rise and fall across the page and how the gaps change between lines.
 
-[中文参考样本](examples/sample.png) · [中文笔迹图](examples/ink.png) · [英文参考样本](examples/english-sample.png) · [英文笔迹图](examples/english-ink.png)
+![Four lines of the Sunday walk on stationery](examples/english-preview.png)
 
-## 快速试用
+[Read the English passage](examples/english.txt) · [Chinese sample](examples/sample.png) · [Chinese result](examples/ink.png)
 
-解压后保留 personal-handwriting 目录结构。使用支持 SKILL.md 的宿主时，将整个目录放到它的技能目录。调用示例为“请用 $personal-handwriting 参考我的字迹照片，把附件里的正文原样排成手写笔记，先做第一页给我确认。”
+## Why we built it
 
-命令行在本目录执行。测试环境为 Windows、Python 3.12、Node.js 22。推荐使用独立 Python 环境，确保 node 与 npm 可用。首次安装需下载依赖。
+When you write quickly, the same letter can look different twice in one word. A few words bunch together, then there’s a little more room after a pause. Personal Handwriting uses those details to help an agent lay out new text in a style that feels familiar.
+
+- **Chinese and English.** Tune stroke connections and character spacing in Chinese. In English, keep words together and account for the loops above and below the line.
+- **Review a page at a time.** Compare the preview with the original, check local OCR flags, and replace a single line if needed.
+- **Choose your paper.** Use plain, ruled or grid paper, or supply a portrait A4 template. Approve longer jobs in batches and pick up where you left off.
+
+## Install
+
+### Option 1 · Copy this prompt into your agent
+
+Use an agent that can download files and run local commands. Copy the entire block. The installation check uses only the included samples and needs no API key.
+
+```text
+Install Personal Handwriting for me from https://github.com/Chencao0928/Personal-Handwriting.
+Do the installation and verify it on this machine.
+
+1. Use your user-level skills directory. For Codex, use ~/.agents/skills/personal-handwriting.
+   Keep SKILL.md at the top of that folder. Preserve any existing installation and local edits.
+   If GitHub is unavailable, use the project ZIP I attached or ask me for it.
+2. Read README.md and SKILL.md. Check Python, Node.js and npm. Prefer Python 3.12 and Node.js 22.
+   Create a dedicated virtual environment, install requirements-ocr.txt with its Python, and run
+   npm ci in the skill directory. Use that Python for the skill's scripts.
+3. Run python scripts/notes.py --version and the offline English demo in README.md.
+   Use a fresh work directory. Open the preview and check that it contains a page of handwriting.
+   Do not upload files, request an API key or call an image generation service.
+4. Tell me the installed path, version, preview location and how to invoke the skill.
+   If anything fails, report the failed step and the error.
+```
+
+### Option 2 · Install manually
+
+For [Codex](https://developers.openai.com/codex/skills/), run the following with Git, Python 3.12, Node.js 22 and npm available. For another agent, substitute its skills directory. If you downloaded a ZIP, extract it to the same location and skip the clone command.
+
+```sh
+git clone https://github.com/Chencao0928/Personal-Handwriting.git "$HOME/.agents/skills/personal-handwriting"
+cd "$HOME/.agents/skills/personal-handwriting"
+python -m venv .venv
+```
+
+Activate the environment with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash or Zsh. Then run these commands from the skill directory.
 
 ```sh
 python -m pip install -r requirements-ocr.txt
 npm ci
-python scripts/notes.py init work/demo --samples examples/sample.png --text examples/content.txt --template examples/airmail.pdf --top 48 --width 163 --gap 14.2
-python scripts/notes.py render work/demo --page 1 --plate examples/ink.png --threshold 56 --ocr local
-python scripts/notes.py export work/demo --batch 1 --pdf work/preview.pdf
+python scripts/notes.py --version
 ```
 
-打开 work/preview.pdf 和 work/demo/p001-v001/review.txt 逐行检查。若已确认 OCR 误报或处于手工模式，在 review 命令末尾添加 --accept-diff。每次试跑请使用一个新任务路径。
+If the skill does not appear in Codex, restart it. For manual proofreading, install `requirements.txt` instead and omit `--ocr local` below.
+
+## Use your own handwriting
+
+Attach one to five clear photos or scans of your writing and a separate text file, Word document or PDF. You can also paste the text into chat. Try this request.
+
+```text
+Use $personal-handwriting. The photo is my handwriting sample. The Word document is the text.
+Keep the wording and punctuation. Match my quick joins and uneven word spacing.
+Show me one page on plain A4 paper. Wait for my approval before generating the rest.
+Export both a vector PDF and a Word document.
+```
+
+**New handwriting requires an image generator that accepts reference images.** The skill prepares the request, lays out the returned writing and checks the result. It includes no image model. If your agent has no image tool, you can supply a white-background handwriting image yourself.
+
+Use samples you own or have permission to use. Remove signatures and personal identifiers. Check how your agent handles images before sharing them. Optional external services require explicit approval. [Provider details in Chinese](references/providers.md).
+
+## Try the offline English demo
+
+Once dependencies are installed, these commands lay out the included [passage](examples/english.txt) on [paper-plane stationery](examples/airmail.pdf). They reuse a prepared handwriting image. Run from the skill directory with the environment active. Use fresh paths on repeat runs.
 
 ```sh
-python scripts/notes.py review work/demo --page 1
-python scripts/notes.py approve work/demo --batch 1
-python scripts/notes.py export work/demo --pdf work/notes.pdf --word work/notes.docx
+python scripts/notes.py init work/en --language en --mode cursive --samples examples/english-sample.png --text examples/english.txt --template examples/airmail.pdf --top 52 --width 170 --gap 16
+python scripts/notes.py render work/en --page 1 --plate examples/english-ink.png --ocr local
+python scripts/notes.py export work/en --batch 1 --pdf work/english-preview.pdf
 ```
 
-若不需要本地 OCR，改装 requirements.txt 并去掉 --ocr local。没有外部服务授权时不要打开 --allow-upload。
+Open `work/english-preview.pdf` and compare it with `examples/english.txt`. Check `work/en/p001-v001/review.txt` for possible errors. A message like `OCR review differences 8` means the page needs a visual check. The installation succeeded if the PDF opens and shows the handwriting. In this example, OCR can skip the line beginning “and took the narrow path” even when it appears in full.
 
-## 连写强度
-
-新建任务时可设置 --mode cursive --cursiveness 85。省略数值时 cursive 默认 85。更潦草的私人速记可试 100，配合 --gap 15.5。强度越高越需要人工复核。其他模式默认仍保留原样；旧任务仍能读取。参数会改变生成时的提示和排版变化，需重新生成笔迹图才能体现字形差异。
-
-## 用自己的照片和文章
-
-- 先看 [操作指南](references/workflow.md)。支持照片、扫描 PDF、普通文档和聊天正文。将正文与字迹样本分开。只给字迹而未指定内容时，先确认是否转录原文。
-- 可选 auto、daily、quick-notes、neat、cursive 和 template。使用空白纸、横线纸、方格纸或自备纵向 A4 底图。
-- 运行 request 后，用宿主生成相应图稿。生成服务选择与上传范围见 [生成渠道](references/providers.md)。
-- 示例的 sample.png 和 ink.png 分别是虚构样本及生成图稿。line12.png 用于测试单行替换。airmail.pdf 是原创纸飞机信纸。示例不含真实用户字迹。
-
-## 测试与已知边界
+After comparing every line with the source, run the commands below. Use `--accept-diff` only if you confirmed that the flagged differences are OCR errors or checked the page manually. If the handwriting contains a real error, correct the image before approval.
 
 ```sh
-python -m unittest discover -s tests -v
+python scripts/notes.py review work/en --page 1 --accept-diff
+python scripts/notes.py approve work/en --batch 1
+python scripts/notes.py export work/en --pdf work/notes.pdf --word work/notes.docx
 ```
 
-测试覆盖样本分析、文字比较、OCR、接口模拟、单行替换、模板、审批、断点续作与双格式导出。缺少可选 OCR 依赖时会跳过对应测试。
+## Make it yours
 
-- 中英文 OCR 可能误读简写、手写数字和标点。手写风格是视觉近似。复杂表单需要手动定位，方格纸不会自动做到一格一字。
-- Word 内的字迹是图稿。修改文字应修改源文并生成新版本。照片、正文及临时目录请保留在个人工作区。公开示例使用合成素材。
+| If you want… | Try this when starting a job |
+| --- | --- |
+| Everyday notes | `--mode daily` |
+| Fast, connected writing | `--mode cursive` starts at 85 out of 100 |
+| Looser notes with room for long loops | `--mode cursive --cursiveness 95 --gap 17` |
+| Handwriting on printed lines | `--paper ruled` |
+| A recurring detail from your sample | `--details "Short t bars, open loops and a slight right lean."` |
 
-## 许可与分发
+The gap is in millimetres. To change how letters join, generate a fresh handwriting image. To change line spacing, reuse the image in a new layout. Keep the original text for edits. The PDF contains vector paths and the Word document contains page images.
 
-本项目原创内容采用 [MIT + No Capture License 1.1](LICENSE)（LicenseRef-MITNC-1.1）。这是有使用方限制的源码可用协议。允许符合条款的商业使用。复制、修改或再分发时请保留版权声明、完整许可文本和标识符。详见[协议上游](https://github.com/the-shop/mitnc/tree/v1.1)。
+## How it works
 
-第三方依赖各自遵循原许可，未随源码分发。特别是独立 Node 脚本调用的 [potrace 2.1.8](https://github.com/tooolbox/node-potrace/blob/master/package.json) 标注 GPL-2.0。请勿将已安装依赖一并按 MITNC 分发。详情见[依赖说明](THIRD_PARTY.md)。
+[SKILL.md](SKILL.md) guides the agent through sample analysis, text preparation and approval. The scripts trace the handwriting into curves, position the lines on the page and optionally compare local OCR with the source text. Check names, numbers and punctuation before printing.
+
+[Chinese demo](README.zh-CN.md) · [Workflow](references/workflow.md) · [English writing settings](references/english.md) · [Development](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+The detailed guides are in Chinese.
+
+## License
+
+Original project files are available under the [MIT + No Capture License 1.1](LICENSE) (`LicenseRef-MITNC-1.1`), a source-available license with exclusions. Commercial use is permitted for eligible users under its terms. Keep the copyright notice, identifier and full license when redistributing. See the [upstream license](https://github.com/the-shop/mitnc/tree/v1.1).
+
+Third-party dependencies retain their own licenses and are installed separately. In particular, `potrace` 2.1.8 declares GPL-2.0. See [third-party notices](THIRD_PARTY.md).

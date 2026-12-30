@@ -30,11 +30,11 @@ python -m unittest discover -s tests -v
 | [trace.cjs](scripts/trace.cjs)、[layout.py](scripts/layout.py) | 矢量轮廓、排版和行间避让 |
 | [paper.py](scripts/paper.py)、[proof.py](scripts/proof.py)、[export.py](scripts/export.py) | 模板、校对和导出 |
 
-调整笔迹时固定参考图、原文和 seed，分别比较局部字形与整页行距。分别运行 [中文示例](README.md) 和 [英文示例](references/english.md)。新增功能时补充 tests 下的离线测试。
+调整笔迹时固定参考图、原文和 seed，分别比较局部字形与整页行距。分别运行 [中文示例](README.zh-CN.md) 和 [英文示例](references/english.md)。新增功能时补充 tests 下的离线测试。
 
 ## 版本与发布
 
-1. 用 `npm version 0.0.2 --no-git-tag-version` 同步修改两份包清单，版本号按实际需要替换。命令行读取 package.json。同步更新 README 和变更记录，若任务格式改变，补充旧任务兼容性测试。
+1. 用 `npm version 0.0.2 --no-git-tag-version` 同步修改两份包清单，版本号按实际需要替换。命令行读取 package.json。同步更新中英文 README 和变更记录，若任务格式改变，补充旧任务兼容性测试。
 2. 运行测试，检查 `git status --short` 和 `git diff --cached`。新增发布文件时同步维护 [打包清单](tools/package_skill.py)。
 3. 运行 `python tools/package_skill.py`。工具按明确清单打包当前工作树，输出到 dist，并生成 SHA-256 校验文件。仅发布审核过的 Git 提交或发布包。
 4. 在干净目录解压，安装依赖，再次运行测试。确认变更记录、版本号与标签一致。

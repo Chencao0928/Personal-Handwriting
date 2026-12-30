@@ -7,7 +7,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = """
-.gitattributes .gitignore CHANGELOG.md CONTRIBUTING.md LICENSE README.md SKILL.md THIRD_PARTY.md
+.gitattributes .gitignore CHANGELOG.md CONTRIBUTING.md LICENSE README.md README.zh-CN.md SKILL.md THIRD_PARTY.md
 agents/openai.yaml package.json package-lock.json requirements.txt requirements-ocr.txt
 references/english.md references/providers.md references/workflow.md
 scripts/english.py scripts/export.py scripts/layout.py scripts/notes.py scripts/paper.py
@@ -29,7 +29,7 @@ def main():
         raise ValueError("Expected a numeric release version")
     if not version == lock["version"] == lock["packages"][""]["version"]:
         raise ValueError("Inconsistent package versions")
-    for name in ("README.md", "CHANGELOG.md"):
+    for name in ("README.md", "README.zh-CN.md", "CHANGELOG.md"):
         if "v"+version not in read(name):
             raise ValueError("Update "+name)
     if "LicenseRef-MITNC-1.1" not in read("LICENSE"):
@@ -52,7 +52,10 @@ def main():
                     raise ValueError(f"Check for private paths or credentials in {name}")
                 if path.suffix == ".md":
                     for link in re.findall(r"\]\(([^)]+)\)", text):
-                        if not link.startswith("https://"):
+                        if link.startswith("#"):
+                            if not any(line.lower() == "## "+link[1:].lower() for line in text.splitlines()):
+                                raise ValueError(f"Missing heading {link} in {name}")
+                        elif not link.startswith("https://"):
                             target = (path.parent/link).resolve().relative_to(ROOT).as_posix()
                             if target not in FILES:
                                 raise ValueError(f"Missing {target}")
