@@ -6,7 +6,7 @@ Give your agent a few lines of your handwriting and a new passage. Preview the f
 
 ## See it work
 
-Each panel shows **the original handwriting on the left**, direct typesetting at the top right and the Skill’s PDF output at the bottom right. Both versions on the right start from the same handwriting font, text and line breaks. This comparison isolates changes in layout. For examples of image generation from a reference, see the [image gallery](examples/gallery/CREDITS.md).
+**Left** shows the original handwriting. **Top right** shows what the image model produced with a short request to imitate it. **Bottom right** shows the Skill’s PDF output. Both runs use the same image tool, reference photo and two lines of text. For the second run, Personal Handwriting analyzes the sample, prepares a detailed prompt and lays out the new handwriting as vector paths.
 
 ### Chinese handwriting
 
@@ -15,11 +15,11 @@ Each panel shows **the original handwriting on the left**, direct typesetting at
 
 Look at the space between the two characters in 我们 and how the distance between the lines changes across the page.
 
-![Compact regular script with the original at left, direct typesetting above the Skill output at right](examples/comparisons/zh-regular.en.jpg)
+![Compact regular script with the original at left, direct image generation above the Skill output at right](examples/comparisons/zh-regular.en.jpg)
 
-![Open running script with the original at left, direct typesetting above the Skill output at right](examples/comparisons/zh-running.en.jpg)
+![Open running script with the original at left, direct image generation above the Skill output at right](examples/comparisons/zh-running.en.jpg)
 
-![Rapid slanted script with the original at left, direct typesetting above the Skill output at right](examples/comparisons/zh-fast.en.jpg)
+![Rapid slanted script with the original at left, direct image generation above the Skill output at right](examples/comparisons/zh-fast.en.jpg)
 
 ### English handwriting
 
@@ -28,13 +28,13 @@ Look at the space between the two characters in 我们 and how the distance betw
 
 Compare the two *l*s in *village*, the descending loop in *dog* and the gap between *followed* and *us*.
 
-![Upright print with the original at left, direct typesetting above the Skill output at right](examples/comparisons/en-upright.en.jpg)
+![Upright print with the original at left, direct image generation above the Skill output at right](examples/comparisons/en-upright.en.jpg)
 
-![Loose print with the original at left, direct typesetting above the Skill output at right](examples/comparisons/en-loose.en.jpg)
+![Loose print with the original at left, direct image generation above the Skill output at right](examples/comparisons/en-loose.en.jpg)
 
-![Slanted cursive with the original at left, direct typesetting above the Skill output at right](examples/comparisons/en-joined.en.jpg)
+![Slanted cursive with the original at left, direct image generation above the Skill output at right](examples/comparisons/en-joined.en.jpg)
 
-[Sample notes and layout settings](examples/comparisons/NOTES.md) · The offline installation demos use separate synthetic samples.
+[Generation prompts and layout settings](examples/comparisons/NOTES.md) · The offline installation demos use separate synthetic samples.
 
 ## Why we built it
 

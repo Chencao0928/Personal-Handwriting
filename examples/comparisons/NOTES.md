@@ -1,32 +1,38 @@
-# Layout comparisons · 手写排版对照
+# Handwriting comparisons · 笔迹生成对照
 
-The left column contains excerpts of six handwriting photographs supplied for this project. Permission covers the excerpts and the comparison pages. The complete photos are private, and their copyright remains with their respective owners.
+Each of the six panels pairs an authorized excerpt from a handwriting photo with two independent outputs from the same image generation tool. The complete photographs stay outside the repository and the release ZIP. Their owners retain the rights to them.
 
-左栏为项目提供者授权展示的六张笔迹照片局部。完整照片仅留在本地，笔迹照片的版权归各自权利人所有。项目许可不改变这些材料的授权范围。
+六组对照均使用获准展示的笔迹局部。每组右侧是同一生图工具独立生成的两份字迹。仓库和发布包均不含完整原照，原照片的权利归各自权利人所有。
 
-## Method · 对照方法
+## Reading the panels · 如何看图
 
-1. We selected a handwriting font for each reference and typeset a fixed two-line passage. Both results in each panel share that same source, including the same starting slant, proportions and line breaks.
-2. The upper example shows the typeset text directly. For the lower example we analyzed the reference with `notes.py init`, chose the mode and spacing, and passed the same text image to `notes.py render`. We rendered the writing area of the resulting vector PDF for display.
-3. This is a layout comparison. We did not use a generative model to reconstruct the writers’ letterforms. The size of each preview is fitted to its panel. Compare local spacing and baseline changes rather than physical print size.
+| Position · 位置 | Method · 方法 |
+| --- | --- |
+| Left · 左侧 | An excerpt of the original photo. 原笔迹照片局部。 |
+| Top right · 右上 | The model received the photo, text and a short instruction to imitate the writing. 用参考照、固定正文和简短仿写指令直接生图。 |
+| Bottom right · 右下 | The Skill analyzed the sample, prepared a detailed prompt and laid out the generated writing as a vector PDF. 由 Skill 分析样本、编写提示词并将模型新生成的字迹排成矢量 PDF，图中展示正文区域。 |
 
-1. 根据每份参考字迹人工选择一款手写字体，排出固定的两行正文。每组上下图使用同一份字稿，起始倾角、字形比例和断行一致。
-2. 右上展示直接排版的字稿。右下先用 `notes.py init` 分析参考照，按样本选择模式和行距，再把同一份字稿交给 `notes.py render`，展示矢量 PDF 的正文区域。
-3. 这组对照展示字距、行距、字形大小与基线的变化。未调用图像模型重建个人字形。预览图按展示区域等比缩放，不代表实际打印尺寸。
+Both requests used the **same reference photo, wording, punctuation and line breaks**. We asked for two lines in dark ink on plain white paper. Neither sample uses a handwriting font. We fit each pair to a common width while preserving proportions. The outputs are independent, so differences can reflect generation variability as well as prompting and layout. One pair per style illustrates the workflow and cannot establish an accuracy score.
 
-## Settings · 参数
+每组两次请求使用**同一张参考照片、同一段正文、相同的标点和断行**，均要求两行深色笔迹、纯白背景。正文全部由生图工具书写，展示时等比缩放到相同的文字宽度。两次独立生成本身也有随机差异，不能把所有差异归因于 Skill，或据此给出相似度分数。
 
-| Sample · 样本 | Typeface · 字体 | Mode · 模式 | Cursiveness · 连写强度 | Gap · 行距 |
+## Prompts and settings · 提示词与参数
+
+The direct prompt began with “Please imitate the handwriting in the reference photo to write this new passage.” For the second request, we ran `notes.py init` and `notes.py request`, including visual observations in `--details`. We used the same image tool with that prompt, then ran `notes.py render` and checked the rendered text against the passage. The table lists the final line spacing in millimetres.
+
+中文直接生图的指令以“请模仿参考照片中正文的字迹，写下面这段话”开头。第二次先用 `notes.py init` 分析样本，把观察到的特点写入 `--details`，再由 `notes.py request` 准备提示词。生图后运行 `notes.py render`，对照原文复核。下表列出各组最终使用的行距。
+
+| Sample · 样本 | Features · 观察重点 | Mode · 模式 | Cursiveness · 连写强度 | Gap · 行距 |
 | --- | --- | --- | --- | --- |
-| 01 · 紧凑行楷 | [LXGW WenKai TC](https://github.com/google/fonts/tree/main/ofl/lxgwwenkaitc) | daily | default | 15 mm |
-| 02 · 舒展行书 | [Long Cang](https://github.com/google/fonts/tree/main/ofl/longcang) | cursive | 71 | 18 mm |
-| 03 · 倾斜速记 | [Zhi Mang Xing](https://github.com/google/fonts/tree/main/ofl/zhimangxing) | cursive | 97 | 15.5 mm |
-| 04 · 直立窄体 | [Edu NSW ACT Foundation](https://github.com/google/fonts/tree/main/ofl/edunswactfoundation) | neat | 12 | 14 mm |
-| 05 · 松散分写 | [Kalam Light](https://github.com/google/fonts/tree/main/ofl/kalam) | daily | 30 | 16 mm |
-| 06 · 斜体连写 | [Playwrite AU NSW](https://github.com/google/fonts/tree/main/ofl/playwriteaunsw) | cursive | 85 | 16.5 mm |
+| 01 · 紧凑行楷 | Narrow forms and short hooks · 窄长字形、短钩 | daily | default | 18.5 mm |
+| 02 · 舒展行书 | Varying character sizes and extended strokes · 大小变化、撇捺舒展 | cursive | 71 | 23 mm |
+| 03 · 倾斜速记 | Right lean and rapid joins · 右倾、快速连笔 | cursive | 97 | 25 mm |
+| 04 · 直立窄体 | Tall lowercase stems and frequent pen lifts · 上伸笔画高、字母分写 | neat | 12 | 14 mm |
+| 05 · 松散分写 | Small lowercase bodies and wide word gaps · 小写字身低、词距宽 | daily | 30 | 13 mm |
+| 06 · 斜体连写 | Long loops and joined letters · 长回环、词内连写 | cursive | 85 | 16.5 mm |
 
-All six use `--width 164`, `--threshold 110` and the default seed. The font files are not distributed with the project.
+All six PDF layouts use `--width 164`, `--threshold 110` and the default layout seed. This seed controls layout only. Check cursive text visually, since OCR can miss joins or whole lines.
 
-六组的画布宽度均为 164 毫米，矢量化阈值为 110，使用默认随机种子。发布包只含排版后的示例，不含字体文件。
+六组 PDF 的画布宽度均为 164 毫米，矢量化阈值为 110。默认种子只固定排版，无法复现生图结果。连笔可能导致 OCR 漏字或漏行，应以原图逐行核对。
 
-[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [Image generation examples / 图像生成示例](../gallery/CREDITS.md)
+[English](../../README.md) · [简体中文](../../README.zh-CN.md) · [More examples / 更多示例](../gallery/CREDITS.md)

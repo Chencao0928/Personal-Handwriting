@@ -6,7 +6,7 @@
 
 ## 先看效果
 
-左侧是原笔迹局部，右上是直接排版，右下是 Personal Handwriting 处理后的 PDF 局部。每组右侧共用同一份手写字体字稿，正文和换行完全一致。这里比较的是**排版变化**，字形来自所选字体。要看参考图生字的例子，可查看[图像生成示例](examples/gallery/CREDITS.md)。
+**左侧是原笔迹局部，右上是直接生图，右下是使用 Personal Handwriting 后的效果。** 每组把同一张参考照和同样的两行正文交给同一个生图工具。右上只给简短的仿写指令，右下由 Skill 分析字迹、准备提示词，再把新生成的笔迹排成矢量 PDF。
 
 ### 中文
 
@@ -15,11 +15,11 @@
 
 先看“我们”两个字挨得有多近，再看两行字之间的留白从左到右怎么变。
 
-![紧凑行楷，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/zh-regular.zh.jpg)
+![紧凑行楷，左侧原笔迹，右上直接生图，右下使用 Skill 后的效果](examples/comparisons/zh-regular.zh.jpg)
 
-![舒展行书，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/zh-running.zh.jpg)
+![舒展行书，左侧原笔迹，右上直接生图，右下使用 Skill 后的效果](examples/comparisons/zh-running.zh.jpg)
 
-![倾斜速记，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/zh-fast.zh.jpg)
+![倾斜速记，左侧原笔迹，右上直接生图，右下使用 Skill 后的效果](examples/comparisons/zh-fast.zh.jpg)
 
 ### 英文
 
@@ -28,13 +28,13 @@
 
 留意 *village* 里的两个 *l*、*dog* 的下伸笔画，以及 *followed us* 之间的空隙。
 
-![直立窄体，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/en-upright.zh.jpg)
+![直立窄体，左侧原笔迹，右上直接生图，右下使用 Skill 后的效果](examples/comparisons/en-upright.zh.jpg)
 
-![松散分写，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/en-loose.zh.jpg)
+![松散分写，左侧原笔迹，右上直接生图，右下使用 Skill 后的效果](examples/comparisons/en-loose.zh.jpg)
 
-![斜体连写，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/en-joined.zh.jpg)
+![斜体连写，左侧原笔迹，右上直接生图，右下使用 Skill 后的效果](examples/comparisons/en-joined.zh.jpg)
 
-[样本说明与排版参数](examples/comparisons/NOTES.md) · 安装验证另用随包提供的合成样例。
+[生图对照方法与参数](examples/comparisons/NOTES.md) · 安装验证另用随包提供的合成样例。
 
 ## 为什么做这个 Skill
 
