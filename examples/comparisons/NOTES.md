@@ -4,6 +4,12 @@ Each of the six panels pairs an authorized excerpt from a handwriting photo with
 
 六组对照均使用获准展示的笔迹局部。每组右侧是同一生图工具独立生成的两份字迹。仓库和发布包均不含完整原照，原照片的权利归各自权利人所有。
 
+## Generation settings · 生成设置
+
+All 12 original PNGs identify the image model as OpenAI GPT Image (`gpt-image`) in their C2PA metadata. The metadata gives no more specific version. Codex used **high** reasoning effort for both runs in each pair. This setting applies to the agent. The cursiveness values below control handwriting style.
+
+12 张原始 PNG 的 C2PA 元数据均标注为 OpenAI GPT Image（`gpt-image`），未注明更具体的版本号。每组两次生成时，Codex 的思考强度均为**高**（`high`）。这项设置用于智能体推理，表格中的连写强度用于控制书写风格。
+
 ## Reading the panels · 如何看图
 
 | Position · 位置 | Method · 方法 |
