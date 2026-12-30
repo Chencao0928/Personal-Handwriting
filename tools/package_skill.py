@@ -13,6 +13,13 @@ references/english.md references/providers.md references/workflow.md
 scripts/english.py scripts/export.py scripts/layout.py scripts/notes.py scripts/paper.py
 scripts/prepare.py scripts/proof.py scripts/providers.py scripts/rhythm.py scripts/style.py
 scripts/trace.cjs tests/test_english.py tests/test_skill.py tools/package_skill.py
+examples/comparisons/NOTES.md
+examples/comparisons/zh-regular.zh.jpg examples/comparisons/zh-running.zh.jpg
+examples/comparisons/zh-fast.zh.jpg examples/comparisons/en-upright.zh.jpg
+examples/comparisons/en-loose.zh.jpg examples/comparisons/en-joined.zh.jpg
+examples/comparisons/zh-regular.en.jpg examples/comparisons/zh-running.en.jpg
+examples/comparisons/zh-fast.en.jpg examples/comparisons/en-upright.en.jpg
+examples/comparisons/en-loose.en.jpg examples/comparisons/en-joined.en.jpg
 examples/gallery/CREDITS.md
 examples/gallery/zh-source.jpg examples/gallery/zh-result.png
 examples/gallery/cursive-source.jpg examples/gallery/cursive-result.png

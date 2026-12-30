@@ -6,15 +6,35 @@ Give your agent a few lines of your handwriting and a new passage. Preview the f
 
 ## See it work
 
-The left column shows real handwriting from Wikimedia Commons. On the right, an image model wrote **new text** using each sample as a reference. Personal Handwriting then laid out the writing as a vector PDF. The previews show the writing area of each PDF.
+Each panel shows **the original handwriting on the left**, direct typesetting at the top right and the Skill’s PDF output at the bottom right. Both versions on the right start from the same handwriting font, text and line breaks. This comparison isolates changes in layout. For examples of image generation from a reference, see the [image gallery](examples/gallery/CREDITS.md).
 
-| Original handwriting | Generated sample |
-| --- | --- |
-| **Chinese · everyday notes**<br>![Handwritten Chinese on ruled paper](examples/gallery/zh-source.jpg)<br>[Bdubbs09](https://commons.wikimedia.org/wiki/File:Chinese_handwriting.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | **Chinese · daily mode**<br>![Four new lines about a paper plane](examples/gallery/zh-result.png)<br>Compare the height of the characters and the space around punctuation. |
-| **English · rounded ballpoint writing**<br>![One writer using a blue ballpoint and a red felt-tip pen](examples/gallery/print-source.png)<br>[Max Naylor](https://commons.wikimedia.org/wiki/File:Handwriting.png) · Public domain | **English · occasional joins**<br>![The village passage in rounded letters with a long tail on the g](examples/gallery/print-result.png)<br>We used the blue writing at the top. Notice the round letters and the long tail on the *g* in *village*. |
-| **English · connected cursive**<br>![Pencil cursive on ruled notebook paper](examples/gallery/cursive-source.jpg)<br>[Vacuumfan7072](https://commons.wikimedia.org/wiki/File:Cursive_Writing_on_Notebook_paper.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | **English · cursive mode**<br>![The same village passage with connected letters and narrow loops](examples/gallery/cursive-result.png)<br>Same words, different joins. Follow the two tall loops in *village* and the stroke connecting *left*. |
+### Chinese handwriting
 
-[Image credits, licenses and settings](examples/gallery/CREDITS.md) · The offline installation demos use separate synthetic samples.
+> 七点刚过，我们就离开了村子。<br>
+> 一只小狗跟着我们走到了河边。
+
+Look at the space between the two characters in 我们 and how the distance between the lines changes across the page.
+
+![Compact regular script with the original at left, direct typesetting above the Skill output at right](examples/comparisons/zh-regular.en.jpg)
+
+![Open running script with the original at left, direct typesetting above the Skill output at right](examples/comparisons/zh-running.en.jpg)
+
+![Rapid slanted script with the original at left, direct typesetting above the Skill output at right](examples/comparisons/zh-fast.en.jpg)
+
+### English handwriting
+
+> We left the village just after seven.<br>
+> A little dog followed us to the river.
+
+Compare the two *l*s in *village*, the descending loop in *dog* and the gap between *followed* and *us*.
+
+![Upright print with the original at left, direct typesetting above the Skill output at right](examples/comparisons/en-upright.en.jpg)
+
+![Loose print with the original at left, direct typesetting above the Skill output at right](examples/comparisons/en-loose.en.jpg)
+
+![Slanted cursive with the original at left, direct typesetting above the Skill output at right](examples/comparisons/en-joined.en.jpg)
+
+[Sample notes and layout settings](examples/comparisons/NOTES.md) · The offline installation demos use separate synthetic samples.
 
 ## Why we built it
 

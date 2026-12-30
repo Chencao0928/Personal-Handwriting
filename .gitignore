@@ -56,3 +56,18 @@ outputs/
 !/examples/gallery/cursive-result.png
 !/examples/gallery/print-source.png
 !/examples/gallery/print-result.png
+
+# Only the approved comparison sheets are public.
+/examples/materials/
+!/examples/comparisons/zh-regular.zh.jpg
+!/examples/comparisons/zh-running.zh.jpg
+!/examples/comparisons/zh-fast.zh.jpg
+!/examples/comparisons/en-upright.zh.jpg
+!/examples/comparisons/en-loose.zh.jpg
+!/examples/comparisons/en-joined.zh.jpg
+!/examples/comparisons/zh-regular.en.jpg
+!/examples/comparisons/zh-running.en.jpg
+!/examples/comparisons/zh-fast.en.jpg
+!/examples/comparisons/en-upright.en.jpg
+!/examples/comparisons/en-loose.en.jpg
+!/examples/comparisons/en-joined.en.jpg

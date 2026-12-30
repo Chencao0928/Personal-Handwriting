@@ -16,6 +16,14 @@ Preview credits · 试写制作 — Personal Handwriting contributors, 2026. Eac
 
 每幅图片分别适用上表所列条款。项目 MITNC 许可不覆盖三张原件和两张 CC BY-SA 试写图。分享时请保留相应的署名与许可链接。
 
+## Generated examples · 图像生成对照
+
+| Reference · 原件 | Generated text · 试写 |
+| --- | --- |
+| ![Chinese reference](zh-source.jpg) | ![Chinese output](zh-result.png) |
+| ![Ballpoint reference](print-source.png) | ![Ballpoint output](print-result.png) |
+| ![Cursive reference](cursive-source.jpg) | ![Cursive output](cursive-result.png) |
+
 ## Comparison settings · 试写设置
 
 | Example · 示例 | Layout · 排版参数 | Text and reference details · 正文与参考细节 |

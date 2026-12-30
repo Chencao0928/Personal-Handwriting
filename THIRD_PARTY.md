@@ -1,6 +1,6 @@
 # 第三方依赖与图片
 
-README 中的真实字迹原件和试写图按[图片来源与许可](examples/gallery/CREDITS.md)逐项标注。第三方原件和采用 CC BY-SA 的试写图不适用项目的 MITNC 条款。
+README 中六组对照图的照片局部与手写字体来源见[排版对照说明](examples/comparisons/NOTES.md)。另附三组图像生成示例，其原件和试写图按[图片来源与许可](examples/gallery/CREDITS.md)逐项标注。项目 MITNC 许可不覆盖第三方原件及采用 CC BY-SA 的试写图。
 
 [项目许可](LICENSE)适用于本项目原创内容。以下依赖均通过包管理器单独安装。发布包不包含第三方源代码、安装目录、OCR 模型权重或外部生成服务。
 

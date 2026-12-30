@@ -6,15 +6,35 @@
 
 ## 先看效果
 
-左边是来自维基共享资源的真实手写原件。右边由图像模型参考对应字迹，写下**另一段正文**，再由 Personal Handwriting 排成矢量 PDF。这里展示的是 PDF 的正文区域。
+左侧是原笔迹局部，右上是直接排版，右下是 Personal Handwriting 处理后的 PDF 局部。每组右侧共用同一份手写字体字稿，正文和换行完全一致。这里比较的是**排版变化**，字形来自所选字体。要看参考图生字的例子，可查看[图像生成示例](examples/gallery/CREDITS.md)。
 
-| 真实字迹 | 生成效果 |
-| --- | --- |
-| **中文 · 横线本日常手写**<br>![横线本上的中文手写原件](examples/gallery/zh-source.jpg)<br>[Bdubbs09](https://commons.wikimedia.org/wiki/File:Chinese_handwriting.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | **中文 · 日常模式**<br>![重新书写的四行纸飞机故事](examples/gallery/zh-result.png)<br>看同一行里字的高低变化，以及逗号前后留下的空隙。 |
-| **英文 · 圆润的圆珠笔字迹**<br>![同一人分别用蓝色圆珠笔和红色水笔书写](examples/gallery/print-source.png)<br>[Max Naylor](https://commons.wikimedia.org/wiki/File:Handwriting.png) · 公有领域 | **英文 · 少量连笔**<br>![英文字母分写，g 的下伸笔画较长](examples/gallery/print-result.png)<br>取上半部分的蓝笔字作参考。留意圆润的字身和 *village* 里向下绕回的 *g*。 |
-| **英文 · 横线本连写**<br>![横线本上连续书写的英文](examples/gallery/cursive-source.jpg)<br>[Vacuumfan7072](https://commons.wikimedia.org/wiki/File:Cursive_Writing_on_Notebook_paper.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | **英文 · 快速连写**<br>![与上一组相同的英文正文，字母之间连续运笔](examples/gallery/cursive-result.png)<br>正文和上一组相同。对比 *village* 中两个 *l* 的回环，再看 *left* 里字母如何连在一起。 |
+### 中文
 
-[图片来源、授权与试写参数](examples/gallery/CREDITS.md) · 安装验证使用另外一组合成样例。
+> 七点刚过，我们就离开了村子。<br>
+> 一只小狗跟着我们走到了河边。
+
+先看“我们”两个字挨得有多近，再看两行字之间的留白从左到右怎么变。
+
+![紧凑行楷，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/zh-regular.zh.jpg)
+
+![舒展行书，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/zh-running.zh.jpg)
+
+![倾斜速记，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/zh-fast.zh.jpg)
+
+### 英文
+
+> We left the village just after seven.<br>
+> A little dog followed us to the river.
+
+留意 *village* 里的两个 *l*、*dog* 的下伸笔画，以及 *followed us* 之间的空隙。
+
+![直立窄体，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/en-upright.zh.jpg)
+
+![松散分写，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/en-loose.zh.jpg)
+
+![斜体连写，左侧原笔迹，右上直接排版，右下使用 Skill 后的效果](examples/comparisons/en-joined.zh.jpg)
+
+[样本说明与排版参数](examples/comparisons/NOTES.md) · 安装验证另用随包提供的合成样例。
 
 ## 为什么做这个 Skill
 
